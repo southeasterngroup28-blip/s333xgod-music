@@ -1159,7 +1159,13 @@ gtag('config', 'G-PVHN0BBXC4');
         'black+black':'https://buy.stripe.com/14AfZh7AogJ22pwg4KaZi0g',
         'green+green':'https://buy.stripe.com/4gM3cv6wkgJ28NU05MaZi0f',
         'black+green':'https://buy.stripe.com/fZu28r4occsMaW2cSyaZi0h'}},
-      ae:{ship:{1:10,2:31},links:{                                         /* United Arab Emirates, Russia: 2 flags pay $31 shipping */
+      ae:{ship:{1:10,2:31},links:{                                         /* Russia: 2 flags pay $31 shipping (these three links also accept the United Arab Emirates) */
+        'black+black':'https://buy.stripe.com/28E9AT3k89gA7JQ3hYaZi0j',
+        'green+green':'https://buy.stripe.com/eVq14n4ocgJ2e8e05MaZi0i',
+        'black+green':'https://buy.stripe.com/28E14n6wkdwQ0hobOuaZi0k'}},
+      uae:{ship:{1:22,2:31},links:{                                        /* United Arab Emirates: every order pays the real shipping - $22 for 1 flag, $31 for 2 */
+        'black':'https://buy.stripe.com/4gMbJ1g6UdwQaW219QaZi0l',
+        'green':'https://buy.stripe.com/7sYbJ11c0dwQfci6uaaZi0m',
         'black+black':'https://buy.stripe.com/28E9AT3k89gA7JQ3hYaZi0j',
         'green+green':'https://buy.stripe.com/eVq14n4ocgJ2e8e05MaZi0i',
         'black+green':'https://buy.stripe.com/28E14n6wkdwQ0hobOuaZi0k'}},
@@ -1176,7 +1182,7 @@ gtag('config', 'G-PVHN0BBXC4');
         'green+green':'https://buy.stripe.com/9B600j1c050ke8e4m2aZi0c',
         'black+green':'https://buy.stripe.com/5kQ7sL7Ao3Wgc0605MaZi0e'}}
     };
-    var ZONE_OF={'Saudi Arabia':'sa','United Arab Emirates':'ae','Russia':'ae','Haiti':'ht','Afghanistan':'af','Seychelles':'af'};
+    var ZONE_OF={'Saudi Arabia':'sa','United Arab Emirates':'uae','Russia':'ae','Haiti':'ht','Afghanistan':'af','Seychelles':'af'};
     /* The "Ship to" menu. Keep it in step with the countries switched on in the Stripe links: a country missing there cannot check out. */
     var COUNTRIES='United States|Afghanistan|Åland Islands|Albania|Algeria|Andorra|Angola|Anguilla|Antigua & Barbuda|Argentina|Armenia|Aruba|Australia|Austria|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|Belarus|Belgium|Belize|Benin|Bermuda|Bolivia|Bosnia & Herzegovina|Botswana|Bouvet Island|Brazil|British Indian Ocean Territory|British Virgin Islands|Brunei|Bulgaria|Burkina Faso|Burundi|Cambodia|Cameroon|Canada|Cape Verde|Caribbean Netherlands|Cayman Islands|Central African Republic|Chad|Chile|China|Colombia|Comoros|Congo - Brazzaville|Congo - Kinshasa|Cook Islands|Costa Rica|Côte d’Ivoire|Croatia|Curaçao|Cyprus|Czech Republic|Denmark|Djibouti|Dominica|Dominican Republic|Ecuador|Egypt|El Salvador|Equatorial Guinea|Eritrea|Estonia|Eswatini|Ethiopia|Falkland Islands|Faroe Islands|Fiji|Finland|France|French Guiana|French Polynesia|French Southern Territories|Gabon|Gambia|Georgia|Germany|Ghana|Gibraltar|Greece|Greenland|Grenada|Guadeloupe|Guam|Guatemala|Guernsey|Guinea|Guinea-Bissau|Guyana|Haiti|Honduras|Hong Kong SAR China|Hungary|Iceland|India|Indonesia|Iraq|Ireland|Isle of Man|Israel|Italy|Jamaica|Japan|Jersey|Jordan|Kazakhstan|Kenya|Kosovo|Kuwait|Kyrgyzstan|Laos|Latvia|Lebanon|Lesotho|Liberia|Libya|Liechtenstein|Lithuania|Luxembourg|Macao SAR China|Madagascar|Malawi|Malaysia|Maldives|Mali|Malta|Martinique|Mauritania|Mauritius|Mayotte|Mexico|Moldova|Monaco|Mongolia|Montenegro|Montserrat|Morocco|Mozambique|Myanmar (Burma)|Namibia|Nauru|Nepal|Netherlands|New Caledonia|New Zealand|Nicaragua|Niger|Nigeria|Niue|North Macedonia|Norway|Oman|Pakistan|Panama|Papua New Guinea|Paraguay|Peru|Philippines|Pitcairn Islands|Poland|Portugal|Puerto Rico|Qatar|Réunion|Romania|Russia|Rwanda|Samoa|San Marino|São Tomé & Príncipe|Saudi Arabia|Senegal|Serbia|Seychelles|Sierra Leone|Singapore|Sint Maarten|Slovakia|Slovenia|Solomon Islands|South Africa|South Georgia & South Sandwich Islands|South Korea|Spain|Sri Lanka|St. Barthélemy|St. Helena|St. Kitts & Nevis|St. Lucia|St. Martin|St. Pierre & Miquelon|St. Vincent & Grenadines|Suriname|Svalbard & Jan Mayen|Sweden|Switzerland|Taiwan|Tajikistan|Tanzania|Thailand|Timor-Leste|Togo|Tokelau|Tonga|Trinidad & Tobago|Tristan da Cunha|Tunisia|Türkiye|Turks & Caicos Islands|Tuvalu|Uganda|Ukraine|United Arab Emirates|United Kingdom|Uruguay|Uzbekistan|Vanuatu|Vatican City|Venezuela|Vietnam|Wallis & Futuna|Zambia|Zimbabwe';
     /* Clock settings that mean the visitor is in a higher-cost country: the menu starts on that country so the right shipping shows without a tap. */
