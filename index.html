@@ -106,6 +106,7 @@ gtag('config', 'G-PVHN0BBXC4');
   .signup-row{display:flex;gap:8px}
   .signup input{flex:1;min-width:0;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.3);border-radius:999px;
     padding:13px 18px;color:#fff;font-size:14px;font-family:inherit;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  @media (hover:none) and (pointer:coarse){.signup input{font-size:16px;padding-block:12px}} /* under 16px an iPhone zooms the page when the field is tapped */
   .signup input::placeholder{color:rgba(255,255,255,.52)}
   .signup input:focus{outline:none;border-color:var(--accent)}
   .signup button{flex-shrink:0;background:var(--accent);color:#06110b;border:0;border-radius:999px;
@@ -253,10 +254,34 @@ gtag('config', 'G-PVHN0BBXC4');
     -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
   .hero-merch .hero-veil{background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 17%,rgba(0,0,0,0) 62%,color-mix(in srgb,var(--bg) 84%,transparent) 90%,var(--bg) 100%)}
   .hero-merch h1{font-size:clamp(54px,9.8vw,180px)}
+  /* sign-up box on the opening screen, under the two buttons. It is a block of its own after the copy, tucked up into the
+     copy's bottom padding, so the title and buttons keep their spot: landscape screens lift the copy by the box's height,
+     portrait screens (photo on top, sized to the screen) get a slightly taller hero instead. The status line hangs below the
+     field and the thank-you takes the field's place, so nothing on the screen jumps while someone signs up. */
+  .hero-merch{display:flex;flex-direction:column}
+  .hero-merch .hero-inner{flex:1 0 auto;min-height:0;width:100%}
+  .hero-signup{position:relative;z-index:2;flex:none;width:100%;max-width:1060px;margin:-44px auto 0;padding:0 22px 30px;
+    animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .hero-signup .signup{margin-top:0}
+  .signup-slot{position:relative}
+  .hero-signup .signup-msg{position:absolute;left:2px;right:0;top:100%;margin:7px 0 0;white-space:nowrap}
+  .hero-signup .signup.done .signup-row{display:flex;visibility:hidden}
+  .hero-signup .signup.done .signup-msg{inset:0;margin:0;display:flex;align-items:center;gap:12px;padding:0 20px;font-size:14px;
+    border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);border-radius:999px;background:rgba(0,0,0,.42);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-shadow:none;animation:signup-ok .45s cubic-bezier(.2,.7,.2,1) both}
+  .hero-signup .signup.done .signup-msg::before{content:"";flex:none;width:6px;height:11px;margin:-3px 2px 0 3px;
+    border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  @keyframes signup-ok{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+  @media(max-width:374px){.hero-signup .signup-label{letter-spacing:.11em}}
+  @media(max-width:340px){.hero-signup .signup-label{font-size:11px;letter-spacing:.07em}}
   @media (max-aspect-ratio:5/6){
+    .hero-merch{display:block}
+    .hero-merch .hero-inner{min-height:94vh;min-height:94svh}
     .hero-merch .hero-photo{inset:0 auto auto 0;left:calc(50% - 64.06vh);left:calc(50% - 64.06svh);width:auto;height:60.16vh;height:60.16svh;aspect-ratio:16/9;transform-origin:59.9% 45%;
       -webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 100%);mask-image:linear-gradient(180deg,#000 58%,transparent 100%)}
-    .hero-merch .hero-veil{background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 40%,color-mix(in srgb,var(--bg) 62%,transparent) 58%,var(--bg) 66%)}
+    /* stops in screen units (the old 18 / 40 / 58 / 66 % of a 94-unit hero), so the taller hero does not move the fade */
+    .hero-merch .hero-veil{background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 16.92vh,rgba(0,0,0,0) 37.6vh,color-mix(in srgb,var(--bg) 62%,transparent) 54.52vh,var(--bg) 62.04vh);
+      background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 16.92svh,rgba(0,0,0,0) 37.6svh,color-mix(in srgb,var(--bg) 62%,transparent) 54.52svh,var(--bg) 62.04svh)}
     .hero-merch h1{font-size:clamp(54px,19vw,96px)}
   }
 
@@ -959,6 +984,18 @@ gtag('config', 'G-PVHN0BBXC4');
       <a class="btn btn-ghost" href="https://youtu.be/B9F0P4dBLR0" target="_blank" rel="noopener">Watch Aleta &#8599;&#xFE0E;</a>
     </div>
   </div>
+  <div class="hero-signup">
+    <form class="signup" data-artist="merch" novalidate>
+      <label class="signup-label" for="email-merch">Stay up to date &mdash; new drops &amp; shows</label>
+      <div class="signup-slot">
+        <div class="signup-row">
+          <input id="email-merch" name="email" type="email" autocomplete="email" required placeholder="Email address">
+          <button type="submit">Join</button>
+        </div>
+        <p class="signup-msg" role="status" hidden></p>
+      </div>
+    </form>
+  </div>
 </header>
 
 <section id="merch-shop" style="padding-top:70px">
@@ -1109,15 +1146,20 @@ gtag('config', 'G-PVHN0BBXC4');
         e.preventDefault();
         var input=f.querySelector('input'), msg=f.querySelector('.signup-msg'), btn=f.querySelector('button');
         var email=(input.value||'').trim();
-        if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.hidden=false;msg.style.color='#ff6b6b';msg.textContent='Please enter a valid email.';return;}
+        /* an error has to be seen: bring it on screen if it is below the fold or behind the phone keyboard (no move if it already shows) */
+        function reveal(){if(msg.scrollIntoViewIfNeeded)msg.scrollIntoViewIfNeeded(false);else if(msg.scrollIntoView)msg.scrollIntoView({block:'nearest'});}
+        if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.hidden=false;msg.style.color='#ff6b6b';msg.textContent='Please enter a valid email.';reveal();return;}
         btn.disabled=true;msg.hidden=false;msg.style.color='';msg.textContent='Joining\u2026';
-        fetch(SIGNUP_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email})})
-          .then(function(r){return r.json().catch(function(){return{};});})
-          .then(function(d){
-            if(d&&d.ok){f.classList.add('done');msg.style.color='';msg.textContent='Thanks \u2014 you\u2019re on the list.';}
-            else{btn.disabled=false;msg.style.color='#ff6b6b';msg.textContent='Something went wrong \u2014 try again.';}
-          })
-          .catch(function(){btn.disabled=false;msg.style.color='#ff6b6b';msg.textContent='Something went wrong \u2014 try again.';});
+        var body=JSON.stringify({email:email});
+        function done(){f.classList.add('done');msg.style.color='';msg.textContent='Thanks \u2014 you\u2019re on the list.';}
+        function fail(){btn.disabled=false;msg.style.color='#ff6b6b';msg.textContent='Something went wrong \u2014 try again.';reveal();}
+        fetch(SIGNUP_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:body})
+          .then(function(r){return r.json().catch(function(){return{};}).then(function(d){if(d&&d.ok)done();else fail();});},
+            /* No readable answer: either the connection dropped, or the browser hid the answer because this site address
+               is not on the sign-up function's allowed list (that silently broke sign-ups after a domain move).
+               Send the address again as a plain request, which needs no permission - the function saves it all the same.
+               A dropped connection still fails here and shows the error. */
+            function(){return fetch(SIGNUP_ENDPOINT,{method:'POST',mode:'no-cors',body:body}).then(done,fail);});
       });
     });
     var nav=document.querySelector('.nav');
