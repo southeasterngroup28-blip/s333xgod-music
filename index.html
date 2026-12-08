@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-home="merch" data-artist="merch">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -30,14 +30,30 @@ gtag('config', 'G-PVHN0BBXC4');
 <meta property="og:image:alt" content="The Slime Flag in both colorways: Black / Green and White / Green">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="merch/hero.jpg" fetchpriority="high">
-<link rel="preload" as="image" href="merch/slime.webp" type="image/webp">
+<!-- Which tab this visit opens on. The plain site address opens on this copy's home tab - data-home on the html tag at the
+     top (each of the two sites has its own: one opens on MERCH, the other on S333XGOD). An address that names a tab (#merch,
+     #mazze, #s333xgod, #merch-shop, #links-mazze ...) opens that tab on either site. It is decided here, before anything is
+     drawn: the html tag's data-artist picks the colours and the page that shows (see the stylesheet), and that page's top
+     pictures are fetched first. -->
+<script>
+(function(){
+  var root=document.documentElement,hash=location.hash.slice(1);
+  var open=/merch/.test(hash)?'merch':/mazze/.test(hash)?'mazze':/s333xgod/.test(hash)?'s333xgod':root.getAttribute('data-home')||'merch';
+  root.setAttribute('data-artist',open);
+  ({merch:['merch/hero.jpg','merch/slime.webp'],s333xgod:['bg-s333xgod-2.jpg'],mazze:['bg-mazze-2.jpg']})[open].forEach(function(src,i){
+    var l=document.createElement('link');l.rel='preload';l.as='image';l.href=src;
+    if(/\.webp$/.test(src))l.type='image/webp';
+    if(!i)l.setAttribute('fetchpriority','high');
+    document.head.appendChild(l);
+  });
+})();
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap">
 <style>
   /* s333xgod is the default palette on :root so themed vars resolve before JS runs (no white flash) */
   :root{--bg:#060708;--panel:#10141a;--muted:#8a919b;--accent:#3fd8ea;--glow:rgba(63,216,234,.3);--hairline:rgba(195,205,214,.16);
     --ink:#e9edf1;--silver:#c3cdd6;--anton:'Anton',Impact,'Arial Narrow',sans-serif;--grain:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'180'%20height%3D'180'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'2'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'180'%20height%3D'180'%20filter%3D'url(%23n)'%20opacity%3D'0.4'%2F%3E%3C%2Fsvg%3E")}
-  body[data-artist="mazze"]{--bg:#070806;--panel:#111410;--muted:#8b9287;--accent:#79e14a;--glow:rgba(121,225,74,.28);--hairline:rgba(198,206,195,.16)}
+  html[data-artist="mazze"]{--bg:#070806;--panel:#111410;--muted:#8b9287;--accent:#79e14a;--glow:rgba(121,225,74,.28);--hairline:rgba(198,206,195,.16)}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:'Archivo','Helvetica Neue',Arial,sans-serif;
@@ -48,6 +64,9 @@ gtag('config', 'G-PVHN0BBXC4');
   .wrap{max-width:1060px;margin:0 auto;padding-inline:22px}
   .eyebrow{font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
   .world{animation:worldin .4s ease}
+  /* the page that shows is the one named on the html tag (data-artist): set in the head before anything is drawn, then by the tabs */
+  html[data-artist] .world{display:none}
+  html[data-artist="s333xgod"] .world[data-artist="s333xgod"],html[data-artist="mazze"] .world[data-artist="mazze"],html[data-artist="merch"] .world[data-artist="merch"]{display:block}
   @keyframes worldin{from{opacity:0}to{opacity:1}}
 
   /* ---------- nav + artist switch ---------- */
@@ -245,7 +264,7 @@ gtag('config', 'G-PVHN0BBXC4');
     html{scroll-behavior:auto}
   }
   /* ==== MERCH CSS (start) ==== */
-  body[data-artist="merch"]{--bg:#070708;--panel:#0f1011;--muted:#8a918a;--accent:#a8f57e;--glow:rgba(168,245,126,.26);--hairline:rgba(198,206,195,.16)}
+  html[data-artist="merch"]{--bg:#070708;--panel:#0f1011;--muted:#8a918a;--accent:#a8f57e;--glow:rgba(168,245,126,.26);--hairline:rgba(198,206,195,.16)}
 
   /* hero: the Aleta main frame. Landscape screens anchor the figure to the right edge so the title has the left;
      portrait screens put the photo on top and the copy below it. */
@@ -416,8 +435,9 @@ gtag('config', 'G-PVHN0BBXC4');
   /* ==== MERCH CSS (end) ==== */
 </style>
 
-<!-- The site opens on the MERCH tab: the markup below starts in that state, so nothing else flashes before the script runs -->
-<body data-artist="merch">
+<!-- The markup below is written in the MERCH state. When a visit opens on another tab, the script in the head has already said so
+     on the html tag (so the right page and colours show from the first frame) and the short script after the tabs marks that tab. -->
+<body>
 <nav class="nav" aria-label="Artist">
   <div class="switch" role="tablist" aria-label="Choose artist">
     <button class="sw" role="tab" id="tab-s333xgod" data-artist="s333xgod" aria-controls="panel-s333xgod" aria-selected="false" tabindex="-1">S333XGOD</button>
@@ -426,6 +446,16 @@ gtag('config', 'G-PVHN0BBXC4');
   </div>
   <a class="pill" id="listen-link" href="#merch-shop">Preorder</a>
 </nav>
+<script>
+/* The tabs above are written with MERCH selected. When this visit opens on another tab, mark that one instead, before the page
+   is drawn. The script at the end of the page keeps the tabs in step from then on. */
+(function(){
+  var open=document.documentElement.getAttribute('data-artist');
+  if(open==='merch')return;
+  Array.prototype.forEach.call(document.querySelectorAll('.sw'),function(t){var on=t.getAttribute('data-artist')===open;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;});
+  var pill=document.getElementById('listen-link');pill.textContent='Listen';pill.setAttribute('href','#links-'+open);
+})();
+</script>
 
 <main>
 <div class="world" data-artist="s333xgod" hidden role="tabpanel" id="panel-s333xgod" aria-label="S333XGOD" tabindex="-1">
@@ -973,12 +1003,12 @@ gtag('config', 'G-PVHN0BBXC4');
 <!-- MERCH WORLD (start) -->
 <div class="world" data-artist="merch" role="tabpanel" id="panel-merch" aria-label="Merch" tabindex="-1">
 <header class="hero hero-merch">
-  <img class="hero-photo" src="merch/hero.jpg" alt="" aria-hidden="true" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async">
+  <img class="hero-photo" src="merch/hero.jpg" alt="" aria-hidden="true" width="1920" height="1080" loading="lazy" fetchpriority="high" decoding="async">
   <div class="hero-veil" aria-hidden="true"></div>
   <div class="hero-grain" aria-hidden="true"></div>
   <div class="hero-inner">
     <p class="hero-out">Official merch &mdash; <b>Slime Music</b></p>
-    <h1><span class="slime"><span class="melt" aria-hidden="true"><img src="merch/slime.webp" alt="" width="1449" height="950" decoding="async" onerror="this.closest('.slime').classList.add('no-art')"></span>SLIME</span> FLAG</h1>
+    <h1><span class="slime"><span class="melt" aria-hidden="true"><img src="merch/slime.webp" alt="" width="1449" height="950" loading="lazy" decoding="async" onerror="this.closest('.slime').classList.add('no-art')"></span>SLIME</span> FLAG</h1>
     <div class="cta-row">
       <a class="btn btn-solid" href="#merch-shop">Preorder now</a>
       <a class="btn btn-ghost" href="https://youtu.be/B9F0P4dBLR0" target="_blank" rel="noopener">Watch Aleta &#8599;&#xFE0E;</a>
@@ -1019,7 +1049,7 @@ gtag('config', 'G-PVHN0BBXC4');
       </div>
       <div class="product-info">
         <p class="eyebrow product-tag">Slime Music &middot; Official merch</p>
-        <h3 class="product-name"><span class="slime"><span class="melt" aria-hidden="true"><img src="merch/slime.webp" alt="" width="1449" height="950" decoding="async" onerror="this.closest('.slime').classList.add('no-art')"></span>Slime</span> Flag</h3>
+        <h3 class="product-name"><span class="slime"><span class="melt" aria-hidden="true"><img src="merch/slime.webp" alt="" width="1449" height="950" loading="lazy" decoding="async" onerror="this.closest('.slime').classList.add('no-art')"></span>Slime</span> Flag</h3>
         <p class="product-price"><span>1 for <span data-total="1">$20</span></span><i aria-hidden="true">&middot;</i><span>2 for <span data-total="2">$30</span></span></p>
         <p class="product-desc">The official flag of Slime Music, the album &mdash; as seen in the Aleta video. Bold stripes, a field of skulls and dollar signs where the stars would be, with a silky finish.</p>
         <div class="opt">
@@ -1101,8 +1131,14 @@ gtag('config', 'G-PVHN0BBXC4');
 <script>
   (function(){
     var hash=location.hash.slice(1);
-    /* The plain site address opens on MERCH. An artist page opens only when the address names it (#mazze, #s333xgod, #links-mazze ...). */
-    var DEFAULT=/mazze/.test(hash)?'mazze':/s333xgod/.test(hash)?'s333xgod':'merch';
+    var root=document.documentElement;
+    /* HOME_TAB is the tab the plain site address opens on - set per site on the html tag (data-home): MERCH on one site,
+       S333XGOD on the other. Any tab opens when the address names it (#merch, #mazze, #s333xgod, #merch-shop, #links-mazze ...).
+       The script in the head has already put the page on the opening tab (html data-artist); here that answer is checked against
+       the spot the address points at, when it points at one. */
+    var HOME_TAB=root.getAttribute('data-home')||'merch';
+    var target=hash?document.getElementById(hash):null, targetWorld=target&&target.closest?target.closest('.world'):null;
+    var DEFAULT=targetWorld?targetWorld.dataset.artist:root.getAttribute('data-artist')||HOME_TAB;
     var SITE=document.title;   /* the artist name this copy of the site carries in its <title> */
     var worlds=document.querySelectorAll('.world');
     var tabs=Array.prototype.slice.call(document.querySelectorAll('.sw'));
@@ -1113,7 +1149,7 @@ gtag('config', 'G-PVHN0BBXC4');
       m.setAttribute('content',key==='mazze'?'#070806':key==='merch'?'#070708':'#060708');
     }
     function setArtist(key){
-      document.body.dataset.artist=key;
+      root.setAttribute('data-artist',key);
       worlds.forEach(function(w){w.hidden=w.dataset.artist!==key;});
       tabs.forEach(function(t){var on=t.dataset.artist===key;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;});
       listen.textContent=key==='merch'?'Preorder':'Listen';listen.setAttribute('href',key==='merch'?'#merch-shop':'#links-'+key);
@@ -1121,11 +1157,11 @@ gtag('config', 'G-PVHN0BBXC4');
       themeColor(key);
     }
     function go(key,focus){
-      if(document.body.dataset.artist===key)return;
+      if(root.getAttribute('data-artist')===key)return;
       setArtist(key);
       window.scrollTo(0,0);
       if(focus){var t=document.getElementById('tab-'+key);if(t)t.focus();}
-      try{history.replaceState(null,'',location.pathname+(key==='merch'?'':'#'+key));}catch(e){}
+      try{history.replaceState(null,'',location.pathname+(key===HOME_TAB?'':'#'+key));}catch(e){}
     }
     tabs.forEach(function(t){
       t.addEventListener('click',function(){go(t.dataset.artist,false);});
@@ -1135,10 +1171,10 @@ gtag('config', 'G-PVHN0BBXC4');
       });
     });
     setArtist(DEFAULT);
-    if(hash){var el=document.getElementById(hash);if(el)requestAnimationFrame(function(){el.scrollIntoView();});}
-    /* once the page has settled, fetch the other tabs' hero photos so switching tabs never shows a blank frame */
+    if(target)requestAnimationFrame(function(){target.scrollIntoView();});
+    /* once the page has settled, fetch the other tabs' top pictures so switching tabs never shows a blank frame */
     window.addEventListener('load',function(){setTimeout(function(){
-      Array.prototype.forEach.call(document.querySelectorAll('.world[hidden] .hero-photo'),function(im){new Image().src=im.getAttribute('src');});
+      Array.prototype.forEach.call(document.querySelectorAll('.world[hidden] .hero-photo,.world[hidden] .hero .emblem,.world[hidden] .hero .melt img'),function(im){new Image().src=im.getAttribute('src');});
     },1500);});
     var SIGNUP_ENDPOINT="https://nxvxfpuwlkfwyvmuqjge.supabase.co/functions/v1/subscribe";
     document.querySelectorAll('.signup').forEach(function(f){
