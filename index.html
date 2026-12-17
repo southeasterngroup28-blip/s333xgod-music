@@ -263,6 +263,15 @@ gtag('config', 'G-PVHN0BBXC4');
     *{transition:none!important;animation:none!important}
     html{scroll-behavior:auto}
   }
+  /* S333XGOD header: the "Out now" line is black. On laptops the light wall of the photo is behind it; on every other screen
+     (phones, tablets, big monitors) the dark mask or jacket is, so there the line gets a strip in the light blue of the wall,
+     like the tape in the photo. The margin takes the padding back, so nothing around the line moves. */
+  .hero-s333xgod .hero-out{color:#000;background:#9bd3f5;padding:6px 8px 6px 11px;margin:-6px 0}
+  .hero-s333xgod .hero-out b{color:inherit}
+  @media (min-width:900px) and (max-width:1619px) and (max-height:899px) and (min-aspect-ratio:5/4){
+    .hero-s333xgod .hero-out{background:none;padding:0;margin:0}
+  }
+
   /* MAZZE header: the mask portrait. Landscape screens put the figure to the right of the title. Portrait screens put the mask
      and hands above the copy: the photo is measured up from the header's bottom edge, where the copy is anchored too, so the
      two keep their distance on every screen height (--shot is the photo's side; its mask ends 20px above the emblem). */
@@ -487,7 +496,7 @@ gtag('config', 'G-PVHN0BBXC4');
     <a class="rail-btn rail-genius" href="https://genius.com/artists/S333xgod" target="_blank" rel="noopener" aria-label="S333XGOD on Genius"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10a9.96 9.96 0 0 0 6.735-2.605c.17-.156.265-.379.265-.611V11.4a.6.6 0 0 0-.6-.6H12.2a.6.6 0 0 0-.6.6v2a.6.6 0 0 0 .6.6h3.153v2.058A6.44 6.44 0 0 1 12 18.45 6.45 6.45 0 1 1 16.24 7.14a.6.6 0 0 0 .83-.062l1.318-1.5a.6.6 0 0 0-.048-.842A9.96 9.96 0 0 0 12 2Z"/></svg></a>
 </div>
 
-<header class="hero">
+<header class="hero hero-s333xgod">
   <img class="hero-photo" src="bg-s333xgod-2.jpg" style="object-position:center 40%;filter:brightness(.9) contrast(1.05) saturate(1.05);" alt="" aria-hidden="true" loading="lazy" fetchpriority="low" decoding="async">
   <div class="hero-veil" aria-hidden="true"></div>
   <div class="hero-grain" aria-hidden="true"></div>
