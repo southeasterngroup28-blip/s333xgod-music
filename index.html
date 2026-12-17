@@ -40,7 +40,7 @@ gtag('config', 'G-PVHN0BBXC4');
   var root=document.documentElement,hash=location.hash.slice(1);
   var open=/merch/.test(hash)?'merch':/mazze/.test(hash)?'mazze':/s333xgod/.test(hash)?'s333xgod':root.getAttribute('data-home')||'merch';
   root.setAttribute('data-artist',open);
-  ({merch:['merch/hero.jpg','merch/slime.webp'],s333xgod:['bg-s333xgod-2.jpg'],mazze:['bg-mazze-2.jpg']})[open].forEach(function(src,i){
+  ({merch:['merch/hero.jpg','merch/slime.webp'],s333xgod:['bg-s333xgod-2.jpg'],mazze:['bg-mazze-3.jpg']})[open].forEach(function(src,i){
     var l=document.createElement('link');l.rel='preload';l.as='image';l.href=src;
     if(/\.webp$/.test(src))l.type='image/webp';
     if(!i)l.setAttribute('fetchpriority','high');
@@ -262,6 +262,23 @@ gtag('config', 'G-PVHN0BBXC4');
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
     html{scroll-behavior:auto}
+  }
+  /* MAZZE header: the mask portrait. Landscape screens put the figure to the right of the title. Portrait screens put the mask
+     and hands above the copy: the photo is measured up from the header's bottom edge, where the copy is anchored too, so the
+     two keep their distance on every screen height (--shot is the photo's side; its mask ends 20px above the emblem). */
+  .hero-mazze .hero-photo{inset:0 -6% 0 auto;width:72%;object-position:50% 42%;transform-origin:49.5% 44%;
+    filter:brightness(1.12) contrast(1.04) saturate(1.08);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+  .hero-mazze .hero-veil{background:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 62%,color-mix(in srgb,var(--bg) 84%,transparent) 90%,var(--bg) 100%)}
+  @media (max-aspect-ratio:5/6){
+    .hero-mazze{--shot:max(700px,100vh)}
+    @supports(height:1svh){.hero-mazze{--shot:max(700px,100svh)}}
+    .hero-mazze .hero-inner{min-height:max(94vh,728px);min-height:max(94svh,728px)}
+    .hero-mazze .hero-photo{inset:auto 0 calc(508px - .463*var(--shot)) 0;width:100%;height:var(--shot);object-position:49.4% 50%;
+      -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+    .hero-mazze .hero-veil{background:
+      linear-gradient(180deg,rgba(0,0,0,.42) 0,rgba(0,0,0,0) 110px),
+      linear-gradient(0deg,var(--bg) 0,var(--bg) 150px,color-mix(in srgb,var(--bg) 80%,transparent) 300px,color-mix(in srgb,var(--bg) 58%,transparent) 400px,color-mix(in srgb,var(--bg) 22%,transparent) 462px,transparent 520px)}
   }
   /* ==== MERCH CSS (start) ==== */
   html[data-artist="merch"]{--bg:#070708;--panel:#0f1011;--muted:#8a918a;--accent:#a8f57e;--glow:rgba(168,245,126,.26);--hairline:rgba(198,206,195,.16)}
@@ -700,9 +717,9 @@ gtag('config', 'G-PVHN0BBXC4');
     <a class="rail-btn rail-genius" href="https://genius.com/artists/Mazze-usa" target="_blank" rel="noopener" aria-label="Mazze on Genius"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10a9.96 9.96 0 0 0 6.735-2.605c.17-.156.265-.379.265-.611V11.4a.6.6 0 0 0-.6-.6H12.2a.6.6 0 0 0-.6.6v2a.6.6 0 0 0 .6.6h3.153v2.058A6.44 6.44 0 0 1 12 18.45 6.45 6.45 0 1 1 16.24 7.14a.6.6 0 0 0 .83-.062l1.318-1.5a.6.6 0 0 0-.048-.842A9.96 9.96 0 0 0 12 2Z"/></svg></a>
 </div>
 
-<header class="hero">
-  <img class="hero-photo" src="bg-mazze-2.jpg" style="object-position:center 28%;filter:brightness(.97) contrast(1.05) saturate(1.1);" alt="" aria-hidden="true" loading="lazy" fetchpriority="low" decoding="async">
-  <div class="hero-veil" aria-hidden="true" style="background:linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.05) 26%, rgba(0,0,0,.12) 52%, color-mix(in srgb,#070806 80%,transparent) 80%, #070806 100%), radial-gradient(130% 100% at 50% 30%, transparent 58%, rgba(0,0,0,.4) 100%)"></div>
+<header class="hero hero-mazze">
+  <img class="hero-photo" src="bg-mazze-3.jpg" alt="" aria-hidden="true" width="1600" height="1600" loading="lazy" fetchpriority="low" decoding="async">
+  <div class="hero-veil" aria-hidden="true"></div>
   <div class="hero-grain" aria-hidden="true"></div>
   <div class="hero-inner">
     <img class="emblem" src="emblem-mazze.png" alt="Hand-drawn skull and crossbones with 333 on the forehead, the Mazze emblem" width="79" loading="lazy" decoding="async">
