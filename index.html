@@ -727,7 +727,9 @@ gtag('config', 'G-PVHN0BBXC4');
 
 <section style="padding-top:70px">
   <div class="wrap latest">
-    <img class="latest-art" src="art/slime-music.jpg" alt="Slime Music cover art" width="600" height="600" loading="lazy">
+    <!-- the big cover: screens with fine pixels (phones, most of all) get the 1200 px file, ordinary screens the 600 px one.
+         "sizes" is the width the cover is drawn at: 460px beside the text, or the column width (420px at most) when stacked. -->
+    <img class="latest-art" src="art/slime-music.jpg" srcset="art/slime-music.jpg 600w, art/slime-music-1200.jpg 1200w" sizes="(max-width:840px) min(420px, calc(100vw - 44px)), 460px" alt="Slime Music cover art" width="600" height="600" loading="lazy">
     <div class="latest-info">
       <p class="eyebrow">Latest release</p>
       <h2 class="latest-title">Slime Music</h2>
