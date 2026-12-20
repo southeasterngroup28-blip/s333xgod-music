@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-home="merch" data-artist="merch">
+<html lang="en" data-home="mazze" data-artist="merch">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -31,7 +31,7 @@ gtag('config', 'G-PVHN0BBXC4');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Which tab this visit opens on. The plain site address opens on this copy's home tab - data-home on the html tag at the
-     top (each of the two sites has its own: one opens on MERCH, the other on S333XGOD). An address that names a tab (#merch,
+     top (each of the two sites has its own: one opens on MAZZE, the other on S333XGOD). An address that names a tab (#merch,
      #mazze, #s333xgod, #merch-shop, #links-mazze ...) opens that tab on either site. It is decided here, before anything is
      drawn: the html tag's data-artist picks the colours and the page that shows (see the stylesheet), and that page's top
      pictures are fetched first. -->
@@ -169,6 +169,8 @@ gtag('config', 'G-PVHN0BBXC4');
   .latest-info .meta b{color:var(--accent);font-weight:700}
   .latest-title{font-family:var(--anton);font-weight:400;font-size:clamp(44px,7.5vw,84px);line-height:1.04;letter-spacing:.02em;margin:0;text-wrap:balance}
   .latest-info .everywhere{color:var(--silver);font-size:18px;margin:0}
+  .latest-info .everywhere a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hairline);text-decoration-thickness:1px;text-underline-offset:5px;transition:color .2s,text-decoration-color .2s}
+  .latest-info .everywhere a:hover,.latest-info .everywhere a:focus-visible{color:var(--accent);text-decoration-color:var(--accent)}
   @media(max-width:840px){.latest{grid-template-columns:1fr;gap:34px}.latest-art{max-width:min(420px,100%)}}
 
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:30px 26px}
@@ -705,10 +707,11 @@ gtag('config', 'G-PVHN0BBXC4');
   <div class="hero-grain" aria-hidden="true"></div>
   <div class="hero-inner">
     <img class="emblem" src="emblem-mazze.png" alt="Hand-drawn skull and crossbones with 333 on the forehead, the Mazze emblem" width="79" loading="lazy" decoding="async">
-    <p class="hero-out">Out now &mdash; <b>Slime Time</b></p>
+    <p class="hero-out">Out now &mdash; <b>Slime Music</b></p>
     <h1>MAZZE</h1>
     <div class="cta-row">
-      <a class="btn btn-solid" href="https://open.spotify.com/album/5JETfTUM7IDYXi6m9unfBt" target="_blank" rel="noopener">&#9654;&#xFE0E;&nbsp; Play on Spotify</a>
+      <!-- Slime Music is not on Spotify yet (checked on release day, 2026-12-20). When it is, this goes back to "Play on Spotify". -->
+      <a class="btn btn-solid" href="https://music.apple.com/us/album/slime-music/6849833742" target="_blank" rel="noopener">&#9654;&#xFE0E;&nbsp; Play on Apple Music</a>
       <a class="btn btn-ghost" href="#links-mazze">All platforms</a>
     </div>
     <form class="signup" data-artist="mazze" novalidate>
@@ -724,15 +727,17 @@ gtag('config', 'G-PVHN0BBXC4');
 
 <section style="padding-top:70px">
   <div class="wrap latest">
-    <img class="latest-art" src="art/slime-time.jpg" alt="Slime Time cover art" width="600" height="600" loading="lazy">
+    <img class="latest-art" src="art/slime-music.jpg" alt="Slime Music cover art" width="600" height="600" loading="lazy">
     <div class="latest-info">
       <p class="eyebrow">Latest release</p>
-      <h2 class="latest-title">Slime Time</h2>
-      <p class="meta"><b>EP</b> &nbsp;&middot;&nbsp; 2026 &nbsp;&middot;&nbsp; 4 tracks</p>
-      <p class="everywhere">Available everywhere.</p>
+      <h2 class="latest-title">Slime Music</h2>
+      <p class="meta"><b>Album</b> &nbsp;&middot;&nbsp; 2026 &nbsp;&middot;&nbsp; 21 tracks</p>
+      <!-- Where the album is out, checked 2026-12-20. Not on Spotify or SoundCloud yet: once it is, this becomes "Available everywhere."
+           again and the buttons go back to Spotify + Apple Music, like the other latest release. -->
+      <p class="everywhere">Out now on <a href="https://music.apple.com/us/album/slime-music/6849833742" target="_blank" rel="noopener">Apple Music</a>, <a href="https://www.youtube.com/playlist?list=OLAK5uy_lYkcRQeKPh7V9ChI_iM8iAUaPjNWwpYN8" target="_blank" rel="noopener">YouTube</a>, <a href="https://tidal.com/album/slime-music/589472413" target="_blank" rel="noopener">Tidal</a> and <a href="https://www.deezer.com/album/1174162292" target="_blank" rel="noopener">Deezer</a>.</p>
       <div class="cta-row" style="justify-content:flex-start">
-        <a class="btn btn-solid" href="https://open.spotify.com/album/5JETfTUM7IDYXi6m9unfBt" target="_blank" rel="noopener">&#9654;&#xFE0E;&nbsp; Spotify</a>
-        <a class="btn btn-ghost" style="background:none" href="https://music.apple.com/us/album/slime-time-ep/6816173354" target="_blank" rel="noopener">Apple Music &#8599;&#xFE0E;</a>
+        <a class="btn btn-solid" href="https://music.apple.com/us/album/slime-music/6849833742" target="_blank" rel="noopener">&#9654;&#xFE0E;&nbsp; Apple Music</a>
+        <a class="btn btn-ghost" style="background:none" href="https://www.youtube.com/playlist?list=OLAK5uy_lYkcRQeKPh7V9ChI_iM8iAUaPjNWwpYN8" target="_blank" rel="noopener">YouTube &#8599;&#xFE0E;</a>
       </div>
     </div>
   </div>
@@ -783,8 +788,12 @@ gtag('config', 'G-PVHN0BBXC4');
 </section>
 <section class="tracks" style="padding-top:0" id="music-mazze">
   <div class="wrap">
-    <div class="sec-head"><h2>Stream now</h2><span class="eyebrow">22 releases</span></div>
+    <div class="sec-head"><h2>Stream now</h2><span class="eyebrow">23 releases</span></div>
     <div class="grid">
+      <a class="card" href="https://music.apple.com/us/album/slime-music/6849833742" target="_blank" rel="noopener">
+        <div class="card-art"><img src="art/slime-music.jpg" alt="Slime Music cover art" width="600" height="600" loading="lazy"></div>
+        <div class="card-cap"><span class="card-name">Slime Music</span><span class="card-year">2026</span></div>
+      </a>
       <a class="card" href="https://open.spotify.com/album/5JETfTUM7IDYXi6m9unfBt" target="_blank" rel="noopener">
         <div class="card-art"><img src="art/slime-time.jpg" alt="Slime Time cover art" width="600" height="600" loading="lazy"></div>
         <div class="card-cap"><span class="card-name">Slime Time</span><span class="card-year">2026</span></div>
@@ -994,13 +1003,13 @@ gtag('config', 'G-PVHN0BBXC4');
 </footer>
 
 <div class="outnow">
-  <img src="art/slime-time.jpg" alt="" loading="lazy">
+  <img src="art/slime-music.jpg" alt="" loading="lazy">
   <div>
     <div class="on-eyebrow">Out now</div>
-    <div class="on-title">Slime Time</div>
+    <div class="on-title">Slime Music</div>
     <div class="on-listen">Listen &#8594;&#xFE0E;</div>
   </div>
-  <a href="https://open.spotify.com/album/5JETfTUM7IDYXi6m9unfBt" target="_blank" rel="noopener" style="position:absolute;inset:0" aria-label="Listen to Slime Time"></a>
+  <a href="https://music.apple.com/us/album/slime-music/6849833742" target="_blank" rel="noopener" style="position:absolute;inset:0" aria-label="Listen to Slime Music on Apple Music"></a>
   <button class="on-x" aria-label="Dismiss">&times;</button>
 </div>
 </div>
@@ -1136,7 +1145,7 @@ gtag('config', 'G-PVHN0BBXC4');
   (function(){
     var hash=location.hash.slice(1);
     var root=document.documentElement;
-    /* HOME_TAB is the tab the plain site address opens on - set per site on the html tag (data-home): MERCH on one site,
+    /* HOME_TAB is the tab the plain site address opens on - set per site on the html tag (data-home): MAZZE on one site,
        S333XGOD on the other. Any tab opens when the address names it (#merch, #mazze, #s333xgod, #merch-shop, #links-mazze ...).
        The script in the head has already put the page on the opening tab (html data-artist); here that answer is checked against
        the spot the address points at, when it points at one. */
